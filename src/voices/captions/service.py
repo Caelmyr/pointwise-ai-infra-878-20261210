@@ -29,6 +29,23 @@ def pieces(raw_chunks):
 def import_track(body):
     ref = track_metadata(body)
     result = parse(pieces(body.get('chunks')), max_cells=5)
+    return _assemble(ref, result)
+
+
+def import_stream(ref, stream, size):
+    """Assemble a track from raw byte pieces in arrival order.
+
+    The wire decoder is incremental, so feeding the stream one received byte
+    slice at a time yields exactly the same frames, offsets and diagnostics as
+    presenting the whole track at once.
+    """
+    result = parse(stream, max_cells=5)
+    if result.received != size:
+        raise ValueError('intake byte count does not cover the received pieces')
+    return _assemble(ref, result)
+
+
+def _assemble(ref, result):
     cues = []
     windows = {}
     diagnostics = [asdict(item) for item in result.diagnostics]

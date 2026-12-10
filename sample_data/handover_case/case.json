@@ -1,0 +1,37 @@
+{
+  "case": "riverside-1964",
+  "purpose": "research-desk",
+  "tolerance_us": 80000,
+  "machine": {
+    "track": "transcriber-tape",
+    "role": "machine",
+    "ticks_per_second": 1000,
+    "origin_us": 0,
+    "chunks": [
+      "bTEfemhhbx8xMTUwHzIxNTAf5rGf5aCk5rih5Y+j55qE5pmo6Zu+Hm0yH3poYW8fMzE1MB80MTUwH+a4oeiIuemdoOWyuOWNuOS4i+eglueTph5tMx93YW5nHzUxNTAfNjE1MB/ogIHooZfpgq7lsYDml6nlt7LlgZzkuJoe"
+    ]
+  },
+  "listener": {
+    "track": "monitor-tape",
+    "role": "listener",
+    "ticks_per_second": 48,
+    "origin_us": 0,
+    "chunks": [
+      "bDEfemhhbx80OB85Nh/msZ/loKTmuKHlj6PnmoTmmajpm74ebDIfemhhbx8xNDQfMTkyH+a4oeiIuemdoOWyuOWNuOS4i+acqOaWmR5sMx93YW5nHzI0MB8yODgf6ICB6KGX6YKu5bGA6L+Y5Zyo6JCl5LiaHmw0H2Fub24fMzM2HzM4NB/ov5zlpITkvKDmnaXmsb3nrJvlo7Ae"
+    ]
+  },
+  "consent": {
+    "serial": "riverside-2026-12",
+    "grants": {
+      "zhao": {
+        "research-desk": "window"
+      },
+      "wang": {
+        "research-desk": "window"
+      },
+      "anon": {
+        "research-desk": "index"
+      }
+    }
+  }
+}

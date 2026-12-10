@@ -6,6 +6,8 @@ from ..captions.contracts import key
 from ..clock.service import verify_pair
 from ..consent.service import compare_sheets
 from ..findings.service import prepare
+from ..handover.service import handover_collect, handover_pickup, handover_review
+from ..intake.service import intake_feed, intake_finish, intake_open, intake_status
 from ..vault.service import Vault
 
 
@@ -36,3 +38,31 @@ class Workbench:
         speaker = key(body.get('speaker'), 'speaker')
         erased = self.vault.erase(case, speaker)
         return asdict(erased)
+
+    # ----- streaming intake -----
+
+    def intake_open(self, body):
+        request = intake_open(body)
+        self.vault.create_intake(request, request['tracks'])
+        return {name: request[name] for name in
+                ('session', 'case', 'purpose', 'tolerance_us', 'tracks')} | {'state': 'open'}
+
+    def intake_feed(self, body):
+        return intake_feed(self.vault, body)
+
+    def intake_finish(self, body):
+        return intake_finish(self.vault, body)
+
+    def intake_status(self, body):
+        return intake_status(self.vault, body)
+
+    # ----- quota handover -----
+
+    def handover_collect(self, body):
+        return handover_collect(self.vault, body)
+
+    def handover_pickup(self, body):
+        return handover_pickup(self.vault, body)
+
+    def handover_review(self, body):
+        return handover_review(self.vault, body)

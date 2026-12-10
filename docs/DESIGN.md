@@ -8,6 +8,8 @@
 | `consent` | Purpose visibility and published inventory of permitted windows |
 | `findings` | Differences, coverage summaries, sealed witness identities and source decoding |
 | `vault` | Store sealed summaries, capture source snapshots, erase windows transactionally |
+| `intake` | Restart-safe streaming sessions that feed byte pieces into the wire pipeline |
+| `handover` | Quota allocation, sealed handover manifests, pickup and evidence-level review |
 | `desk` | Load and dispatch intake, demonstrate and measure the working case path |
 
 Malformed frames are discarded through the next unquoted record separator.
@@ -24,3 +26,16 @@ uses one SQLite snapshot; erasure updates the permission ledger and deletes
 the windows in the same immediate transaction. Repeating the original intake
 under the same case key preserves existing erasure. Withdrawal applies to
 the windows stored by the archive, including future collection requests.
+
+Streaming sessions (`intake_session`, `intake_track`, `intake_piece`) persist
+each received piece in arrival order, so a process restart never loses partial
+tracks. Sealing a session calls the same `wire -> captions -> findings`
+pipeline as `prepare`; whole-stream and piece-by-piece imports therefore share
+one parser and one sealed-digest definition. Handover rows
+(`handover_manifest`, `handover_window`) reference the case summary by digest
+but never duplicate raw bytes: pickup always reads the live `source_window`
+table, which is why a withdrawal appears as a tracked gap rather than a stale
+copy. Allocation grants whole windows only, in sealed finding order, and the
+manifest records both the issued ranges and the windows the quota sacrificed,
+keeping the archivist's choice consequences explicit while the sealed summary
+digest remains stable for the life of the case.

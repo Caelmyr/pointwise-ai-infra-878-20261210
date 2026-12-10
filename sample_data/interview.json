@@ -1,0 +1,67 @@
+{
+  "case": "station-1964",
+  "purpose": "research-desk",
+  "tolerance_us": 80000,
+  "machine": {
+    "track": "desk-tape",
+    "role": "machine",
+    "ticks_per_second": 1000,
+    "origin_us": 0,
+    "chunks": [
+      "bTEfaWRhHzEx",
+      "NTAfMjE1MB/m",
+      "l6fnq5kQHuer",
+      "meWPsOeVmeW9",
+      "sR5tMh9saR8z",
+      "MTAwHzM4MDAf",
+      "5L+u55CG5pen",
+      "55qE5rih5Y+j",
+      "Hm0zH2Fub24f",
+      "NTAwMB81NzAw",
+      "H+WPquacieiE",
+      "muatpR50YWls",
+      "EA=="
+    ]
+  },
+  "listener": {
+    "track": "monitor-tape",
+    "role": "listener",
+    "ticks_per_second": 48,
+    "origin_us": 0,
+    "chunks": [
+      "bDEfbGk=",
+      "HzQ4Hzk=",
+      "Nh/ml6c=",
+      "56uZEB4=",
+      "56uZ5Y8=",
+      "sOeVmeU=",
+      "vbEebDI=",
+      "H2xpHzE=",
+      "NDkfMTg=",
+      "Mh/kv64=",
+      "55CG5pc=",
+      "p+eahOc=",
+      "oIHlpLQ=",
+      "HmwzH2E=",
+      "bm9uHzI=",
+      "NDAfMjc=",
+      "NB/ov5g=",
+      "5pyJ6IQ=",
+      "muatpR4="
+    ]
+  },
+  "consent": {
+    "serial": "station-2026-07",
+    "grants": {
+      "ida": {
+        "research-desk": "window"
+      },
+      "li": {
+        "research-desk": "window"
+      },
+      "anon": {
+        "research-desk": "index"
+      }
+    }
+  }
+}

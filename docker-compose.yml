@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:18632:8080"
+    volumes:
+      - captions:/state
+volumes:
+  captions:
